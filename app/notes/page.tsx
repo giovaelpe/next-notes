@@ -4,7 +4,7 @@ import NoteList from "./NoteList";
 
 const Notes = async ({ searchParams }: { searchParams: Promise<{ important?: string }> }) => {
   const { important } = await searchParams;
-  const allNotes = getNotes();
+  const allNotes = await getNotes();
   const showImportant = important === "true";
   const notes = showImportant ? allNotes.filter(note => note.important) : allNotes;
   return (
